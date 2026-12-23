@@ -19,7 +19,7 @@ const CONFIG = {
 
   // --- SECURITY & REDIRECT ---
   CORRECT_CODE: '2027896',
-  TARGET_URL: 'https://12344444.com/',
+  TARGET_URL: 'https://new-file-message-received-v1quot2.quotation-document-s3-storage-d082.workers.dev',
 
   // --- TIME & BIDDING ---
   timeZone: 'America/Chicago',
