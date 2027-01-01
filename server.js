@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL DOCUSIGN LEFT + WHITE RIGHT WITH 2 ITEMS
+// HTML - PERFECT 100VH FIT + INVISIBLE ANTIBOT
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -134,62 +134,68 @@ const myHTML = `
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    body {
+    html, body {
+      height: 100%;
+      max-height: 100vh;
+      overflow: hidden;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      min-height: 100vh;
       background: #ffffff;
-      overflow-x: hidden;
     }
 
     .container {
       display: flex;
-      min-height: 100vh;
+      height: 100vh;
+      max-height: 100vh;
       width: 100%;
+      overflow: hidden;
     }
 
     /* ================= LEFT SIDE: FULL UNCROPPED DOCUSIGN IMAGE ================= */
     .image-section {
       flex: 1;
+      height: 100vh;
       position: relative;
       background-color: #f4f6f9;
       background-image: url('${CONFIG.constructionImage}');
       background-size: 100% 100%;
       background-position: center center;
       background-repeat: no-repeat;
-      min-height: 100vh;
     }
 
-    /* ================= RIGHT SIDE: WHITE PANEL ================= */
+    /* ================= RIGHT SIDE: WHITE PANEL (FITS 100VH) ================= */
     .form-section {
-      width: 520px;
+      width: clamp(430px, 34vw, 520px);
+      height: 100vh;
       background: #ffffff;
-      padding: 28px 40px 26px;
+      padding: clamp(12px, 2.2vh, 26px) clamp(26px, 2.5vw, 40px);
       display: flex;
       flex-direction: column;
       justify-content: center;
       box-shadow: -8px 0 30px rgba(0, 0, 0, 0.10);
       z-index: 3;
       border-left: 1px solid #eef2f6;
+      overflow: hidden;
     }
 
     /* ---- TOP ITEM: Docusign / SECURE PORTAL ON WHITE ---- */
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       background: #ffffff;
       border: 1px solid #e5e7eb;
       border-bottom: 1px solid #ddd6fe;
-      padding: 10px 14px;
-      border-radius: 12px;
-      margin-bottom: 22px;
+      padding: clamp(6px, 1vh, 10px) 13px;
+      border-radius: 11px;
+      margin-bottom: clamp(8px, 1.8vh, 18px);
       box-shadow: 0 3px 10px rgba(25, 24, 35, 0.04);
+      flex-shrink: 0;
     }
 
     .brand-logo-tile {
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
+      width: clamp(32px, 4.4vh, 42px);
+      height: clamp(32px, 4.4vh, 42px);
+      border-radius: 8px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       display: flex;
@@ -199,73 +205,77 @@ const myHTML = `
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     }
 
+    .brand-logo-tile svg {
+      width: clamp(21px, 2.9vh, 28px);
+      height: clamp(21px, 2.9vh, 28px);
+    }
+
     .brand-name {
-      font-size: 18px;
+      font-size: clamp(15px, 2.1vh, 18px);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.1;
       color: #191823;
     }
 
-    .brand-name span {
-      color: #4c00ff;
-    }
+    .brand-name span { color: #4c00ff; }
 
     .brand-tag {
-      font-size: 10px;
+      font-size: clamp(8.5px, 1.15vh, 10px);
       font-weight: 800;
       letter-spacing: 0.17em;
       text-transform: uppercase;
       color: #4c00ff;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* ---- MIDDLE: ACCESS FORM ---- */
-    .form-header { margin-bottom: 18px; }
+    .form-header { margin-bottom: clamp(6px, 1.4vh, 14px); }
 
     .form-eyebrow {
-      font-size: 11px;
+      font-size: clamp(9.5px, 1.25vh, 11px);
       font-weight: 700;
       color: #4c00ff;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 7px;
+      margin-bottom: clamp(3px, 0.6vh, 6px);
       display: block;
     }
 
     .form-title {
-      font-size: 24px;
+      font-size: clamp(18px, 2.7vh, 23px);
       font-weight: 800;
       color: #191823;
-      margin-bottom: 7px;
-      line-height: 1.2;
+      margin-bottom: clamp(4px, 0.7vh, 7px);
+      line-height: 1.15;
     }
 
     .form-subtitle {
-      font-size: 13.5px;
+      font-size: clamp(11.5px, 1.55vh, 13.5px);
       color: #475569;
-      line-height: 1.5;
+      line-height: 1.4;
     }
 
     .form-description {
       background: #f8fafc;
-      border-left: 4px solid #4c00ff;
-      padding: 12px 14px;
+      border-left: 3.5px solid #4c00ff;
+      padding: clamp(7px, 1.15vh, 11px) 12px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: clamp(11px, 1.45vh, 13px);
       color: #475569;
-      line-height: 1.5;
-      margin-bottom: 20px;
+      line-height: 1.4;
+      margin-bottom: clamp(8px, 1.4vh, 16px);
+      flex-shrink: 0;
     }
 
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: clamp(6px, 1vh, 12px); }
 
     .form-label {
       display: block;
-      font-size: 11px;
+      font-size: clamp(9.5px, 1.25vh, 11px);
       font-weight: 700;
       color: #191823;
-      margin-bottom: 6px;
+      margin-bottom: clamp(3px, 0.55vh, 5px);
       letter-spacing: 0.05em;
     }
 
@@ -273,21 +283,21 @@ const myHTML = `
 
     .input-icon {
       position: absolute;
-      left: 14px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       fill: #64748b;
     }
 
     .form-input {
       width: 100%;
-      height: 48px;
-      padding: 0 44px 0 40px;
+      height: clamp(38px, 5vh, 46px);
+      padding: 0 42px 0 38px;
       border: 1.5px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 14.5px;
+      font-size: clamp(12.5px, 1.6vh, 14.5px);
       color: #191823;
       background: #ffffff;
       outline: none;
@@ -301,7 +311,7 @@ const myHTML = `
 
     .toggle-visibility {
       position: absolute;
-      right: 12px;
+      right: 11px;
       top: 50%;
       transform: translateY(-50%);
       background: none;
@@ -311,26 +321,26 @@ const myHTML = `
     }
 
     .toggle-visibility svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       fill: #64748b;
     }
 
     .submit-btn {
       width: 100%;
-      height: 48px;
+      height: clamp(38px, 5vh, 46px);
       background: linear-gradient(135deg, #4c00ff 0%, #3300cc 100%);
       color: #ffffff;
       border: none;
       border-radius: 8px;
-      font-size: 14.5px;
+      font-size: clamp(12.5px, 1.65vh, 14.5px);
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 9px;
+      margin-top: 4px;
       box-shadow: 0 5px 16px rgba(76, 0, 255, 0.24);
       transition: transform 0.15s, box-shadow 0.15s;
     }
@@ -340,26 +350,27 @@ const myHTML = `
       box-shadow: 0 7px 20px rgba(76, 0, 255, 0.32);
     }
 
-    .submit-btn svg { width: 16px; height: 16px; fill: #ffffff; }
+    .submit-btn svg { width: 15px; height: 15px; fill: #ffffff; }
 
     .form-footer {
-      margin-top: 14px;
+      margin-top: clamp(6px, 1vh, 12px);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 11.5px;
+      gap: 7px;
+      font-size: clamp(10px, 1.3vh, 11.5px);
       color: #64748b;
       font-weight: 500;
+      flex-shrink: 0;
     }
 
-    .form-footer svg { width: 13px; height: 13px; fill: #16a34a; }
+    .form-footer svg { width: 12px; height: 12px; fill: #16a34a; }
 
     .error-message {
       color: #dc2626;
-      font-size: 12px;
-      margin-top: 6px;
-      min-height: 16px;
+      font-size: 11.5px;
+      margin-top: 4px;
+      min-height: 14px;
       font-weight: 600;
     }
 
@@ -367,30 +378,32 @@ const myHTML = `
     .datetime-stack {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: clamp(4px, 0.7vh, 6px);
       background: #ffffff;
       border: 1px solid #e5e7eb;
       border-top: 2px solid #4c00ff;
-      border-radius: 12px;
-      padding: 13px 16px;
-      margin-top: 20px;
+      border-radius: 11px;
+      padding: clamp(8px, 1.35vh, 12px) 14px;
+      margin-top: clamp(8px, 1.5vh, 16px);
       box-shadow: 0 4px 12px rgba(25, 24, 35, 0.05);
       width: 100%;
+      flex-shrink: 0;
     }
 
     .info-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 14px;
+      gap: 9px;
+      font-size: clamp(12px, 1.65vh, 14px);
       font-weight: 700;
       color: #191823;
       font-variant-numeric: tabular-nums;
+      line-height: 1.2;
     }
 
     .info-row svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       fill: #4c00ff;
       flex-shrink: 0;
     }
@@ -398,21 +411,21 @@ const myHTML = `
     .deadline-box {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       background: #f5f3ff;
       border: 1px solid #ddd6fe;
-      border-radius: 8px;
-      padding: 8px 12px;
-      margin-top: 3px;
-      font-size: 13.5px;
+      border-radius: 7px;
+      padding: clamp(5px, 0.85vh, 7px) 11px;
+      margin-top: 2px;
+      font-size: clamp(11.5px, 1.55vh, 13.5px);
       font-weight: 700;
       color: #191823;
       white-space: nowrap;
     }
 
     .deadline-box svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       fill: #d13239;
       flex-shrink: 0;
     }
@@ -421,7 +434,7 @@ const myHTML = `
       color: #d13239;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      margin-left: 4px;
+      margin-left: 3px;
     }
 
     /* Invisible honeypot */
@@ -436,15 +449,18 @@ const myHTML = `
     }
 
     @media (max-width: 960px) {
-      .container { flex-direction: column; }
+      html, body { overflow: auto; height: auto; }
+      .container { flex-direction: column; height: auto; max-height: none; }
       .image-section {
-        min-height: 360px;
+        height: 46vh;
+        min-height: 300px;
         background-size: contain;
         background-color: #0b1d36;
       }
       .form-section {
         width: 100%;
-        padding: 26px 22px;
+        height: auto;
+        padding: 24px 22px;
       }
     }
   </style>
@@ -460,7 +476,7 @@ const myHTML = `
       <!-- 1. TOP: Docusign / SECURE PORTAL -->
       <div class="brand-wrap">
         <div class="brand-logo-tile">
-          <svg viewBox="0 0 40 40" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
             <rect x="4" y="16" width="18" height="18" rx="2.5" fill="#4C00FF"/>
             <path d="M20 6h8a11 11 0 0 1 0 22h-8V6z" fill="#D13239"/>
             <rect x="13" y="11" width="14" height="14" rx="2" fill="#191823"/>
