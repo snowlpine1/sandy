@@ -41,7 +41,7 @@ const CONFIG = {
     statAccess: '2027896',
     statStatus: 'Pending',
     formEyebrow: 'Authorized Access Only',
-    formTitle: 'Enter the password to view',
+    formTitle: 'Enter the access code to view',
     formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span class="code-wrap"><span class="code-text">2027896</span><button type="button" id="copy-code-btn" class="copy-btn" title="Copy access code" aria-label="Copy access code"><svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span class="copy-label">Copy</span></button></span>',
     formDescription: 'This file is locked for client review. Enter the password you were given to open the document securely.',
     formLabel: 'DOCUMENT PASSWORD',
@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL HEIGHT FIT + RED CODE ONLY
+// HTML - FULL HEIGHT FIT + RED CODE ONLY + COMPACT LOGO/PILL
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -167,7 +167,7 @@ const myHTML = `
       width: clamp(440px, 35vw, 530px);
       height: 100vh;
       background: #ffffff;
-      padding: clamp(18px, 3.2vh, 34px) clamp(28px, 2.8vw, 44px);
+      padding: clamp(16px, 2.8vh, 28px) clamp(26px, 2.6vw, 40px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -177,40 +177,47 @@ const myHTML = `
       overflow: hidden;
     }
 
-    /* ---- 1. TOP ITEM: Docusign / SECURE PORTAL ---- */
+    /* ---- 1. TOP ITEM: COMPACT DOCUSIGN BRAND + SMALL BLUE PILL ---- */
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 9px;
       background: #ffffff;
       border: 1px solid #e5e7eb;
       border-bottom: 2px solid #ddd6fe;
-      padding: clamp(10px, 1.6vh, 14px) 16px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px rgba(25, 24, 35, 0.04);
+      padding: clamp(6px, 1vh, 10px) 12px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(25, 24, 35, 0.04);
       flex-shrink: 0;
     }
 
     .brand-logo-tile {
-      width: clamp(38px, 5.2vh, 46px);
-      height: clamp(38px, 5.2vh, 46px);
-      border-radius: 9px;
+      width: clamp(26px, 3.4vh, 32px);
+      height: clamp(26px, 3.4vh, 32px);
+      border-radius: 7px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
     }
 
     .brand-logo-tile svg {
-      width: clamp(24px, 3.4vh, 30px);
-      height: clamp(24px, 3.4vh, 30px);
+      width: clamp(17px, 2.2vh, 21px);
+      height: clamp(17px, 2.2vh, 21px);
     }
 
     .brand-name {
-      font-size: clamp(17px, 2.3vh, 20px);
+      font-size: clamp(14px, 1.8vh, 16px);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.1;
@@ -218,12 +225,29 @@ const myHTML = `
     }
 
     .brand-tag {
-      font-size: clamp(9.5px, 1.3vh, 11px);
+      font-size: clamp(8px, 1vh, 9px);
       font-weight: 800;
-      letter-spacing: 0.17em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #4c00ff;
-      margin-top: 3px;
+      margin-top: 2px;
+    }
+
+    /* Small reduced DocuSign blue pill banner */
+    .docusign-pill-banner {
+      display: inline-block;
+      align-self: flex-start;
+      max-width: 100%;
+      background: linear-gradient(135deg, #3b00e8 0%, #4c00ff 100%);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: clamp(4px, 0.65vh, 6px) clamp(10px, 1.2vw, 14px);
+      font-size: clamp(8.5px, 1.05vh, 10px);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(76, 0, 255, 0.18);
     }
 
     /* ---- 2. MIDDLE: ACCESS FORM ---- */
@@ -232,7 +256,7 @@ const myHTML = `
       display: flex;
       flex-direction: column;
       justify-content: center;
-      margin: clamp(10px, 2vh, 22px) 0;
+      margin: clamp(10px, 2vh, 20px) 0;
     }
 
     .form-header { margin-bottom: clamp(8px, 1.5vh, 14px); }
@@ -568,18 +592,23 @@ const myHTML = `
     <!-- RIGHT SIDE: WHITE PANEL SPREAD TOP / CENTER / BOTTOM -->
     <div class="form-section">
 
-      <!-- 1. TOP: Docusign / SECURE PORTAL -->
-      <div class="brand-wrap">
-        <div class="brand-logo-tile">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="16" width="18" height="18" rx="2.5" fill="#4C00FF"/>
-            <path d="M20 6h8a11 11 0 0 1 0 22h-8V6z" fill="#D13239"/>
-            <rect x="13" y="11" width="14" height="14" rx="2" fill="#191823"/>
-          </svg>
+      <!-- 1. TOP: COMPACT DOCUSIGN BRAND + SMALL BLUE PILL -->
+      <div class="brand-stack">
+        <div class="brand-wrap">
+          <div class="brand-logo-tile">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="16" width="18" height="18" rx="2.5" fill="#4C00FF"/>
+              <path d="M20 6h8a11 11 0 0 1 0 22h-8V6z" fill="#D13239"/>
+              <rect x="13" y="11" width="14" height="14" rx="2" fill="#191823"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Docusign</div>
+            <div class="brand-tag">${CONFIG.text.brandTag}</div>
+          </div>
         </div>
-        <div>
-          <div class="brand-name">Docusign</div>
-          <div class="brand-tag">${CONFIG.text.brandTag}</div>
+        <div class="docusign-pill-banner">
+          Simplify the way you send, sign, and manage important agreements with DocuSign.
         </div>
       </div>
 
