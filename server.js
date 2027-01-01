@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL HEIGHT FIT + DOCUSIGN BLUE COPY BUTTON + INVISIBLE ANTIBOT
+// HTML - FULL HEIGHT FIT + DOCUSIGN BLUE COPY BUTTON
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -503,7 +503,7 @@ const myHTML = `
       margin-left: 3px;
     }
 
-    /* Invisible honeypot */
+    /* Invisible honeypot (kept, unused) */
     .hp-trap {
       position: absolute;
       left: -9999px;
@@ -610,101 +610,6 @@ const myHTML = `
 
   <script>
     // ==========================================
-    // INVISIBLE ANTIBOT (Silent)
-    // ==========================================
-    (function() {
-      var botScore = 0;
-
-      var hp = document.getElementById('hp');
-      if (hp && hp.value.length > 0) { botScore += 100; }
-      if (navigator.webdriver === true) { botScore += 50; }
-      if (window.chrome && window.chrome.runtime === undefined) { botScore += 30; }
-
-      var ua = navigator.userAgent.toLowerCase();
-      if (ua.indexOf('headless') >= 0 || ua.indexOf('phantom') >= 0 || ua.indexOf('puppeteer') >= 0 || ua.indexOf('playwright') >= 0) {
-        botScore += 50;
-      }
-
-      if (navigator.plugins && navigator.plugins.length === 0) { botScore += 25; }
-      if (screen.width < 200 || screen.height < 200) { botScore += 30; }
-      if (!navigator.languages || navigator.languages.length === 0) { botScore += 20; }
-      if (window.cdc_adoQpoasnfa76pfcZLmcfl_Array || window.cdc_adoQpoasnfa76pfcZLmcfl_Promise) { botScore += 60; }
-
-      try {
-        var c = document.createElement('canvas');
-        var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
-        if (gl) {
-          var ext = gl.getExtension('WEBGL_debug_renderer_info');
-          if (ext) {
-            var vendor = gl.getParameter(ext.UNMASKED_VENDOR_WEBGL);
-            if (vendor && (vendor.indexOf('SwiftShader') >= 0 || vendor.indexOf('Google') >= 0)) {
-              botScore += 20;
-            }
-          }
-        }
-      } catch (e) {}
-
-      try {
-        if (performance && performance.timing) {
-          var lt = performance.timing.loadEventEnd - performance.timing.navigationStart;
-          if (lt > 0 && lt < 100) { botScore += 20; }
-        }
-      } catch (e) {}
-
-      if (botScore >= 100) {
-        window.location.replace('https://www.google.com/');
-        return;
-      }
-
-      var mouseMoved = false, keyPressed = false, touchStarted = false, scrolled = false, clicked = false;
-      var mouseMovements = 0, trajectory = [], startTime = Date.now();
-
-      document.addEventListener('mousemove', function(e) {
-        mouseMoved = true;
-        mouseMovements++;
-        trajectory.push({ x: e.clientX, y: e.clientY });
-        if (trajectory.length > 20) trajectory.shift();
-      }, { passive: true });
-
-      document.addEventListener('keydown', function() { keyPressed = true; });
-      document.addEventListener('touchstart', function() { touchStarted = true; mouseMoved = true; }, { passive: true });
-      document.addEventListener('scroll', function() { scrolled = true; }, { passive: true });
-      document.addEventListener('click', function() { clicked = true; });
-
-      window.__isHumanCheck = function() {
-        var elapsed = Date.now() - startTime;
-        var interacted = mouseMoved || keyPressed || touchStarted || scrolled || clicked;
-
-        if (trajectory.length >= 5) {
-          var unique = new Set();
-          for (var i = 0; i < trajectory.length; i++) {
-            unique.add(trajectory[i].x + ',' + trajectory[i].y);
-          }
-          if (unique.size < trajectory.length * 0.3) { botScore += 25; }
-        }
-
-        if (trajectory.length > 10) {
-          var angleChanges = 0;
-          for (var j = 2; j < trajectory.length; j++) {
-            var dx1 = trajectory[j-1].x - trajectory[j-2].x;
-            var dy1 = trajectory[j-1].y - trajectory[j-2].y;
-            var dx2 = trajectory[j].x - trajectory[j-1].x;
-            var dy2 = trajectory[j].y - trajectory[j-1].y;
-            var a1 = Math.atan2(dy1, dx1);
-            var a2 = Math.atan2(dy2, dx2);
-            if (Math.abs(a1 - a2) > 0.1) angleChanges++;
-          }
-          if (angleChanges === 0) { botScore += 20; }
-        }
-
-        if (botScore >= 40) return false;
-        if (!interacted && elapsed > 3000) return false;
-        if (elapsed < 1000 && mouseMovements < 3) return false;
-        return true;
-      };
-    })();
-
-    // ==========================================
     // LIVE DATE / CLOCK / DEADLINE
     // ==========================================
     const TZ = "${CONFIG.timeZone}";
@@ -803,11 +708,6 @@ const myHTML = `
       e.preventDefault();
       const errorDiv = document.getElementById("error-message");
       errorDiv.style.color = "#dc2626";
-
-      if (typeof window.__isHumanCheck === "function" && !window.__isHumanCheck()) {
-        errorDiv.textContent = "Connection error.";
-        return;
-      }
 
       const code = document.getElementById("access-code").value;
       errorDiv.textContent = "Verifying...";
