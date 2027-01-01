@@ -41,7 +41,7 @@ const CONFIG = {
     statAccess: '2027896',
     statStatus: 'Pending',
     formEyebrow: 'Authorized Access Only',
-    formTitle: 'Enter the access code to view',
+    formTitle: 'Enter the password to view',
     formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span class="code-wrap"><span class="code-text">2027896</span><button type="button" id="copy-code-btn" class="copy-btn" title="Copy access code" aria-label="Copy access code"><svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span class="copy-label">Copy</span></button></span>',
     formDescription: 'This file is locked for client review. Enter the password you were given to open the document securely.',
     formLabel: 'DOCUMENT PASSWORD',
@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL HEIGHT FIT + DOCUSIGN BLUE COPY BUTTON
+// HTML - FULL HEIGHT FIT + RED CODE CHIP
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -261,19 +261,27 @@ const myHTML = `
       line-height: 1.65;
     }
 
-    /* Inline code + transparent DocuSign blue Copy button */
+    /* ==========================================
+       RED ACCESS CODE CHIP (eye-catching, on-brand)
+       ========================================== */
     .code-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       vertical-align: middle;
-      margin-left: 4px;
+      margin-left: 6px;
+      padding: 1px 4px 1px 9px;
+      background: #ffe9ea;
+      border: 1px solid #f3b3b6;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(209, 50, 57, 0.16);
     }
 
     .code-text {
-      color: #4c00ff;
+      color: #d13239;
       font-weight: 800;
       font-size: 1.04em;
+      letter-spacing: 0.01em;
     }
 
     .copy-btn {
@@ -284,7 +292,7 @@ const myHTML = `
       padding: 3px 6px;
       background: transparent;
       border: none;
-      color: #4c00ff;
+      color: #d13239;
       font-family: inherit;
       font-size: clamp(12px, 1.55vh, 13.5px);
       font-weight: 700;
@@ -354,12 +362,13 @@ const myHTML = `
       width: 16px;
       height: 16px;
       fill: #64748b;
+      pointer-events: none;
     }
 
     .form-input {
       width: 100%;
       height: clamp(42px, 5.6vh, 50px);
-      padding: 0 44px 0 40px;
+      padding: 0 44px 0 42px;
       border: 1.5px solid #cbd5e1;
       border-radius: 8px;
       font-size: clamp(13.5px, 1.75vh, 15px);
@@ -367,6 +376,25 @@ const myHTML = `
       background: #ffffff;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    /* Keep the "Enter access code" placeholder clearly visible */
+    .form-input::placeholder {
+      color: #94a3b8;
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    .form-input::-webkit-input-placeholder {
+      color: #94a3b8;
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    .form-input:-ms-input-placeholder {
+      color: #94a3b8;
+      opacity: 1;
+      font-weight: 500;
     }
 
     .form-input:focus {
@@ -652,7 +680,7 @@ const myHTML = `
     setInterval(updateCountdown, 1000);
 
     // ==========================================
-    // COPY ACCESS CODE BUTTON (DOCUSIGN BLUE, NO BG)
+    // COPY ACCESS CODE BUTTON (DOCUSIGN RED)
     // ==========================================
     const copyBtn = document.getElementById('copy-code-btn');
     const copyLabel = copyBtn.querySelector('.copy-label');
