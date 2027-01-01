@@ -42,7 +42,7 @@ const CONFIG = {
     statStatus: 'Pending',
     formEyebrow: 'Authorized Access Only',
     formTitle: 'Enter the password to view',
-    formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span style="color: #4c00ff; font-weight: 800;">2027896</span>',
+    formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span class="code-wrap"><span style="color: #4c00ff; font-weight: 800;">2027896</span><button type="button" id="copy-code-btn" class="copy-btn" title="Copy code" aria-label="Copy access code"><svg class="icon-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg><svg class="icon-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></button></span>',
     formDescription: 'This file is locked for client review. Enter the password you were given to open the document securely.',
     formLabel: 'DOCUMENT PASSWORD',
     formButton: 'Unlock Document',
@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL HEIGHT BALANCED FIT + INVISIBLE ANTIBOT
+// HTML - FULL HEIGHT BALANCED FIT + COPY BUTTON + INVISIBLE ANTIBOT
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -262,6 +262,60 @@ const myHTML = `
       color: #475569;
       line-height: 1.45;
     }
+
+    /* Copy code inline square button */
+    .code-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+
+    .copy-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid #ddd6fe;
+      background: #f5f3ff;
+      color: #4c00ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      vertical-align: middle;
+    }
+
+    .copy-btn:hover {
+      background: #ede9fe;
+      border-color: #4c00ff;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.94);
+    }
+
+    .copy-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
+    .copy-btn .icon-check {
+      display: none;
+      fill: #16a34a;
+    }
+
+    .copy-btn.copied {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #16a34a;
+    }
+
+    .copy-btn.copied .icon-copy { display: none; }
+    .copy-btn.copied .icon-check { display: block; }
 
     .form-description {
       background: #f8fafc;
@@ -687,6 +741,46 @@ const myHTML = `
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // ==========================================
+    // COPY ACCESS CODE BUTTON
+    // ==========================================
+    const copyBtn = document.getElementById('copy-code-btn');
+    const codeToCopy = "${CONFIG.text.statAccess}";
+    let copyResetTimer = null;
+
+    function showCopiedFeedback() {
+      copyBtn.classList.add('copied');
+      copyBtn.title = 'Copied!';
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(function() {
+        copyBtn.classList.remove('copied');
+        copyBtn.title = 'Copy code';
+      }, 1600);
+    }
+
+    copyBtn.addEventListener('click', function() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeToCopy).then(showCopiedFeedback).catch(function() {
+          fallbackCopy(codeToCopy);
+          showCopiedFeedback();
+        });
+      } else {
+        fallbackCopy(codeToCopy);
+        showCopiedFeedback();
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
 
     // ==========================================
     // FORM INTERACTION + /verify REQUEST
