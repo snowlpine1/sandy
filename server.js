@@ -42,7 +42,7 @@ const CONFIG = {
     statStatus: 'Pending',
     formEyebrow: 'Authorized Access Only',
     formTitle: 'Enter the password to view',
-    formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span class="code-wrap"><span style="color: #4c00ff; font-weight: 800;">2027896</span><button type="button" id="copy-code-btn" class="copy-btn" title="Copy code" aria-label="Copy access code"><svg class="icon-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg><svg class="icon-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></button></span>',
+    formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span class="code-wrap"><span class="code-text">2027896</span><button type="button" id="copy-code-btn" class="copy-btn" title="Copy access code" aria-label="Copy access code"><svg class="icon-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg><svg class="icon-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="copy-label">Copy</span></button></span>',
     formDescription: 'This file is locked for client review. Enter the password you were given to open the document securely.',
     formLabel: 'DOCUMENT PASSWORD',
     formButton: 'Unlock Document',
@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL HEIGHT BALANCED FIT + COPY BUTTON + INVISIBLE ANTIBOT
+// HTML - FULL HEIGHT FIT + ORANGE COPY PILL + INVISIBLE ANTIBOT
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -260,58 +260,70 @@ const myHTML = `
     .form-subtitle {
       font-size: clamp(12.5px, 1.7vh, 14.5px);
       color: #475569;
-      line-height: 1.45;
+      line-height: 1.55;
     }
 
-    /* Copy code inline square button */
+    /* Inline code + bright orange pill Copy button */
     .code-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       vertical-align: middle;
-      margin-left: 2px;
+      margin-left: 4px;
+    }
+
+    .code-text {
+      color: #4c00ff;
+      font-weight: 800;
+      font-size: 1.04em;
     }
 
     .copy-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 5px;
-      border: 1px solid #ddd6fe;
-      background: #f5f3ff;
-      color: #4c00ff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 12px 0 9px;
+      border-radius: 999px;
+      border: 1px solid #ea580c;
+      background: linear-gradient(135deg, #ff8a00 0%, #f97316 55%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      padding: 0;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.38);
+      transition: transform 0.12s, box-shadow 0.15s, filter 0.15s;
       vertical-align: middle;
+      user-select: none;
     }
 
     .copy-btn:hover {
-      background: #ede9fe;
-      border-color: #4c00ff;
+      filter: brightness(1.04);
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.5);
+      transform: translateY(-1px);
     }
 
     .copy-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.96);
     }
 
     .copy-btn svg {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       fill: currentColor;
+      flex-shrink: 0;
     }
 
     .copy-btn .icon-check {
       display: none;
-      fill: #16a34a;
     }
 
     .copy-btn.copied {
-      background: #dcfce7;
-      border-color: #86efac;
-      color: #16a34a;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      border-color: #15803d;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.35);
     }
 
     .copy-btn.copied .icon-copy { display: none; }
@@ -743,19 +755,22 @@ const myHTML = `
     setInterval(updateCountdown, 1000);
 
     // ==========================================
-    // COPY ACCESS CODE BUTTON
+    // COPY ACCESS CODE BUTTON (ORANGE PILL)
     // ==========================================
     const copyBtn = document.getElementById('copy-code-btn');
+    const copyLabel = copyBtn.querySelector('.copy-label');
     const codeToCopy = "${CONFIG.text.statAccess}";
     let copyResetTimer = null;
 
     function showCopiedFeedback() {
       copyBtn.classList.add('copied');
+      copyLabel.textContent = 'Copied';
       copyBtn.title = 'Copied!';
       if (copyResetTimer) clearTimeout(copyResetTimer);
       copyResetTimer = setTimeout(function() {
         copyBtn.classList.remove('copied');
-        copyBtn.title = 'Copy code';
+        copyLabel.textContent = 'Copy';
+        copyBtn.title = 'Copy access code';
       }, 1600);
     }
 
