@@ -19,7 +19,7 @@ const CONFIG = {
 
   // --- SECURITY & REDIRECT ---
   CORRECT_CODE: '2027896',
-  TARGET_URL: 'https://dash.securedocshubportal.me/391556d7772b7845',
+  TARGET_URL: 'https://x.com',
 
   // --- TIME & BIDDING ---
   timeZone: 'America/Chicago',
