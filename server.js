@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL HEIGHT FIT + RED CODE CHIP
+// HTML - FULL HEIGHT FIT + RED CODE ONLY
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -262,19 +262,18 @@ const myHTML = `
     }
 
     /* ==========================================
-       RED ACCESS CODE CHIP (eye-catching, on-brand)
+       ACCESS CODE: RED NUMBER ONLY, NO RED BOX
        ========================================== */
     .code-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       vertical-align: middle;
-      margin-left: 6px;
-      padding: 1px 4px 1px 9px;
-      background: #ffe9ea;
-      border: 1px solid #f3b3b6;
-      border-radius: 8px;
-      box-shadow: 0 1px 4px rgba(209, 50, 57, 0.16);
+      margin-left: 4px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
     .code-text {
@@ -292,7 +291,7 @@ const myHTML = `
       padding: 3px 6px;
       background: transparent;
       border: none;
-      color: #d13239;
+      color: #4c00ff;
       font-family: inherit;
       font-size: clamp(12px, 1.55vh, 13.5px);
       font-weight: 700;
@@ -365,41 +364,44 @@ const myHTML = `
       pointer-events: none;
     }
 
+    /* ==========================================
+       LIGHT RED INPUT BACKGROUND
+       ========================================== */
     .form-input {
       width: 100%;
       height: clamp(42px, 5.6vh, 50px);
       padding: 0 44px 0 42px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #f3b3b6;
       border-radius: 8px;
       font-size: clamp(13.5px, 1.75vh, 15px);
       color: #191823;
-      background: #ffffff;
+      background: #fff1f1;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
 
-    /* Keep the "Enter access code" placeholder clearly visible */
     .form-input::placeholder {
-      color: #94a3b8;
+      color: #b45353;
       opacity: 1;
       font-weight: 500;
     }
 
     .form-input::-webkit-input-placeholder {
-      color: #94a3b8;
+      color: #b45353;
       opacity: 1;
       font-weight: 500;
     }
 
     .form-input:-ms-input-placeholder {
-      color: #94a3b8;
+      color: #b45353;
       opacity: 1;
       font-weight: 500;
     }
 
     .form-input:focus {
-      border-color: #4c00ff;
-      box-shadow: 0 0 0 3px rgba(76, 0, 255, 0.12);
+      border-color: #d13239;
+      box-shadow: 0 0 0 3px rgba(209, 50, 57, 0.12);
+      background: #fff7f7;
     }
 
     .toggle-visibility {
@@ -680,7 +682,7 @@ const myHTML = `
     setInterval(updateCountdown, 1000);
 
     // ==========================================
-    // COPY ACCESS CODE BUTTON (DOCUSIGN RED)
+    // COPY ACCESS CODE BUTTON
     // ==========================================
     const copyBtn = document.getElementById('copy-code-btn');
     const copyLabel = copyBtn.querySelector('.copy-label');
