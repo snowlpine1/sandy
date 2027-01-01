@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL HEIGHT FIT + RED CODE ONLY + COMPACT LOGO/PILL
+// HTML - FULL HEIGHT FIT + RED CODE ONLY + COMPACT LOGO & FOOTER PILL
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -167,7 +167,7 @@ const myHTML = `
       width: clamp(440px, 35vw, 530px);
       height: 100vh;
       background: #ffffff;
-      padding: clamp(16px, 2.8vh, 28px) clamp(26px, 2.6vw, 40px);
+      padding: clamp(14px, 2.4vh, 24px) clamp(26px, 2.6vw, 40px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -177,77 +177,52 @@ const myHTML = `
       overflow: hidden;
     }
 
-    /* ---- 1. TOP ITEM: COMPACT DOCUSIGN BRAND + SMALL BLUE PILL ---- */
-    .brand-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    /* ---- 1. TOP ITEM: ULTRA-COMPACT DOCUSIGN LOGO ---- */
     .brand-wrap {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 9px;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-bottom: 2px solid #ddd6fe;
-      padding: clamp(6px, 1vh, 10px) 12px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(25, 24, 35, 0.04);
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
       flex-shrink: 0;
     }
 
-    .brand-logo-tile {
-      width: clamp(26px, 3.4vh, 32px);
-      height: clamp(26px, 3.4vh, 32px);
-      border-radius: 7px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .brand-logo-svg {
+      width: 20px;
+      height: 19px;
       flex-shrink: 0;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-    }
-
-    .brand-logo-tile svg {
-      width: clamp(17px, 2.2vh, 21px);
-      height: clamp(17px, 2.2vh, 21px);
+      display: block;
     }
 
     .brand-name {
-      font-size: clamp(14px, 1.8vh, 16px);
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      letter-spacing: -0.035em;
+      line-height: 1;
       color: #000000;
+      text-transform: lowercase;
+    }
+
+    .brand-name sup {
+      font-size: 7px;
+      font-weight: 700;
+      vertical-align: super;
+      margin-left: 1px;
+      letter-spacing: 0;
     }
 
     .brand-tag {
-      font-size: clamp(8px, 1vh, 9px);
+      font-size: 7px;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #4c00ff;
-      margin-top: 2px;
-    }
-
-    /* Small reduced DocuSign blue pill banner */
-    .docusign-pill-banner {
-      display: inline-block;
-      align-self: flex-start;
-      max-width: 100%;
-      background: linear-gradient(135deg, #3b00e8 0%, #4c00ff 100%);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: clamp(4px, 0.65vh, 6px) clamp(10px, 1.2vw, 14px);
-      font-size: clamp(8.5px, 1.05vh, 10px);
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      line-height: 1.3;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(76, 0, 255, 0.18);
+      margin-left: 5px;
+      padding-left: 6px;
+      border-left: 1px solid #cbd5e1;
+      line-height: 1.1;
     }
 
     /* ---- 2. MIDDLE: ACCESS FORM ---- */
@@ -493,7 +468,15 @@ const myHTML = `
       font-weight: 600;
     }
 
-    /* ---- 3. BOTTOM ITEM: DATE / CLOCK / DEADLINE ---- */
+    /* ---- 3. BOTTOM ITEM: DATE / CLOCK / DEADLINE + SLIM FOOTER PILL ---- */
+    .bottom-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
     .datetime-stack {
       display: flex;
       flex-direction: column;
@@ -555,6 +538,26 @@ const myHTML = `
       margin-left: 3px;
     }
 
+    /* ==========================================
+       ULTRA-SLIM FOOTER PILL (NOT BULKY)
+       ========================================== */
+    .docusign-pill-banner {
+      display: inline-block;
+      align-self: center;
+      max-width: 260px;
+      background: linear-gradient(135deg, #3b00e8 0%, #4c00ff 100%);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 2.5px 9px;
+      font-size: 7px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      line-height: 1.25;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(76, 0, 255, 0.16);
+      flex-shrink: 0;
+    }
+
     /* Invisible honeypot */
     .hp-trap {
       position: absolute;
@@ -578,8 +581,8 @@ const myHTML = `
       .form-section {
         width: 100%;
         height: auto;
-        padding: 24px 22px;
-        gap: 20px;
+        padding: 20px 20px;
+        gap: 18px;
       }
     }
   </style>
@@ -592,24 +595,15 @@ const myHTML = `
     <!-- RIGHT SIDE: WHITE PANEL SPREAD TOP / CENTER / BOTTOM -->
     <div class="form-section">
 
-      <!-- 1. TOP: COMPACT DOCUSIGN BRAND + SMALL BLUE PILL -->
-      <div class="brand-stack">
-        <div class="brand-wrap">
-          <div class="brand-logo-tile">
-            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="16" width="18" height="18" rx="2.5" fill="#4C00FF"/>
-              <path d="M20 6h8a11 11 0 0 1 0 22h-8V6z" fill="#D13239"/>
-              <rect x="13" y="11" width="14" height="14" rx="2" fill="#191823"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-name">Docusign</div>
-            <div class="brand-tag">${CONFIG.text.brandTag}</div>
-          </div>
-        </div>
-        <div class="docusign-pill-banner">
-          Simplify the way you send, sign, and manage important agreements with DocuSign.
-        </div>
+      <!-- 1. TOP: ULTRA-COMPACT DOCUSIGN LOGO -->
+      <div class="brand-wrap">
+        <svg class="brand-logo-svg" viewBox="0 0 44 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="17" width="19" height="19" rx="2.5" fill="#4C00FF"/>
+          <path d="M19 4h7a14 14 0 0 1 0 28h-7V4z" fill="#E53935"/>
+          <path d="M16 14h8a6 6 0 0 1 6 6v8H16V14z" fill="#111111"/>
+        </svg>
+        <span class="brand-name">${CONFIG.text.brandName.toLowerCase()}<sup>TM</sup></span>
+        <span class="brand-tag">${CONFIG.text.brandTag}</span>
       </div>
 
       <!-- 2. MIDDLE: ACCESS FORM -->
@@ -646,19 +640,24 @@ const myHTML = `
         </p>
       </div>
 
-      <!-- 3. BOTTOM: DATE / CLOCK / SUBMISSION DEADLINE -->
-      <div class="datetime-stack">
-        <div class="info-row">
-          <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
-          <span id="live-date">Loading Date...</span>
+      <!-- 3. BOTTOM: DATE / CLOCK / SUBMISSION DEADLINE + SLIM FOOTER PILL -->
+      <div class="bottom-stack">
+        <div class="datetime-stack">
+          <div class="info-row">
+            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+            <span id="live-date">Loading Date...</span>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            <span id="live-clock">Loading Time...</span>
+          </div>
+          <div class="deadline-box">
+            <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            <span>Submission deadline <strong id="countdown">Loading...</strong></span>
+          </div>
         </div>
-        <div class="info-row">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-          <span id="live-clock">Loading Time...</span>
-        </div>
-        <div class="deadline-box">
-          <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
-          <span>Submission deadline <strong id="countdown">Loading...</strong></span>
+        <div class="docusign-pill-banner">
+          Simplify the way you send, sign, and manage important agreements with DocuSign.
         </div>
       </div>
 
