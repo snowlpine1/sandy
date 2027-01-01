@@ -42,7 +42,7 @@ const CONFIG = {
     statStatus: 'Pending',
     formEyebrow: 'Authorized Access Only',
     formTitle: 'Enter the password to view',
-    formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span style="color: #f59e0b; font-weight: 700;">2027896</span>',
+    formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span style="color: #4c00ff; font-weight: 800;">2027896</span>',
     formDescription: 'This file is locked for client review. Enter the password you were given to open the document securely.',
     formLabel: 'DOCUMENT PASSWORD',
     formButton: 'Unlock Document',
@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - FULL DOCUSIGN BACKGROUND + NEAT OVERLAYS + INVISIBLE ANTIBOT
+// HTML - FULL DOCUSIGN LEFT + WHITE RIGHT WITH 2 ITEMS
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -156,179 +156,115 @@ const myHTML = `
       background-size: 100% 100%;
       background-position: center center;
       background-repeat: no-repeat;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 28px;
       min-height: 100vh;
     }
 
-    .left-top,
-    .left-bottom {
-      position: relative;
-      z-index: 2;
+    /* ================= RIGHT SIDE: WHITE PANEL ================= */
+    .form-section {
+      width: 520px;
+      background: #ffffff;
+      padding: 28px 40px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.10);
+      z-index: 3;
+      border-left: 1px solid #eef2f6;
     }
 
-    /* ---- BLOCK 1: Docusign / SECURE PORTAL with official DocuSign mark ---- */
+    /* ---- TOP ITEM: Docusign / SECURE PORTAL ON WHITE ---- */
     .brand-wrap {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(12, 24, 44, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 8px 16px 8px 8px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-bottom: 1px solid #ddd6fe;
+      padding: 10px 14px;
       border-radius: 12px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      margin-bottom: 22px;
+      box-shadow: 0 3px 10px rgba(25, 24, 35, 0.04);
     }
 
     .brand-logo-tile {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 9px;
       background: #ffffff;
+      border: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     }
 
     .brand-name {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.1;
-      color: #ffffff;
+      color: #191823;
+    }
+
+    .brand-name span {
+      color: #4c00ff;
     }
 
     .brand-tag {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #cbd5e1;
-      margin-top: 3px;
-    }
-
-    /* ---- BLOCK 2: Date, Clock, Submission deadline (compact & neat) ---- */
-    .datetime-stack {
-      display: inline-flex;
-      flex-direction: column;
-      gap: 7px;
-      background: rgba(10, 20, 38, 0.86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 13px 16px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-      width: fit-content;
-    }
-
-    .info-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .info-row svg {
-      width: 15px;
-      height: 15px;
-      fill: #fcd34d;
-      flex-shrink: 0;
-    }
-
-    .deadline-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: rgba(34, 52, 76, 0.72);
-      border: 1px solid rgba(245, 158, 11, 0.42);
-      border-radius: 8px;
-      padding: 7px 12px;
-      margin-top: 3px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #f8fafc;
-      white-space: nowrap;
-    }
-
-    .deadline-box svg {
-      width: 15px;
-      height: 15px;
-      fill: #fcd34d;
-      flex-shrink: 0;
-    }
-
-    .deadline-box strong {
-      color: #fbbf24;
+      font-size: 10px;
       font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      margin-left: 3px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: #4c00ff;
+      margin-top: 3px;
     }
 
-    /* ================= RIGHT SIDE: CLEAN ACCESS FORM ================= */
-    .form-section {
-      width: 500px;
-      background: #ffffff;
-      padding: 42px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
-      z-index: 3;
-    }
-
-    .form-header { margin-bottom: 20px; }
+    /* ---- MIDDLE: ACCESS FORM ---- */
+    .form-header { margin-bottom: 18px; }
 
     .form-eyebrow {
       font-size: 11px;
       font-weight: 700;
-      color: #0f4c81;
+      color: #4c00ff;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       display: block;
     }
 
     .form-title {
       font-size: 24px;
       font-weight: 800;
-      color: #1a202c;
-      margin-bottom: 8px;
+      color: #191823;
+      margin-bottom: 7px;
       line-height: 1.2;
     }
 
     .form-subtitle {
       font-size: 13.5px;
-      color: #64748b;
+      color: #475569;
       line-height: 1.5;
     }
 
     .form-description {
       background: #f8fafc;
-      border-left: 4px solid #f59e0b;
-      padding: 13px 14px;
+      border-left: 4px solid #4c00ff;
+      padding: 12px 14px;
       border-radius: 6px;
       font-size: 13px;
       color: #475569;
-      line-height: 1.55;
-      margin-bottom: 22px;
+      line-height: 1.5;
+      margin-bottom: 20px;
     }
 
-    .form-group { margin-bottom: 16px; }
+    .form-group { margin-bottom: 14px; }
 
     .form-label {
       display: block;
       font-size: 11px;
       font-weight: 700;
-      color: #1a202c;
+      color: #191823;
       margin-bottom: 6px;
       letter-spacing: 0.05em;
     }
@@ -342,7 +278,7 @@ const myHTML = `
       transform: translateY(-50%);
       width: 16px;
       height: 16px;
-      fill: #94a3b8;
+      fill: #64748b;
     }
 
     .form-input {
@@ -352,14 +288,15 @@ const myHTML = `
       border: 1.5px solid #cbd5e1;
       border-radius: 8px;
       font-size: 14.5px;
-      color: #1a202c;
+      color: #191823;
+      background: #ffffff;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .form-input:focus {
-      border-color: #0f4c81;
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+      border-color: #4c00ff;
+      box-shadow: 0 0 0 3px rgba(76, 0, 255, 0.12);
     }
 
     .toggle-visibility {
@@ -376,13 +313,13 @@ const myHTML = `
     .toggle-visibility svg {
       width: 18px;
       height: 18px;
-      fill: #94a3b8;
+      fill: #64748b;
     }
 
     .submit-btn {
       width: 100%;
       height: 48px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      background: linear-gradient(135deg, #4c00ff 0%, #3300cc 100%);
       color: #ffffff;
       border: none;
       border-radius: 8px;
@@ -394,19 +331,19 @@ const myHTML = `
       justify-content: center;
       gap: 10px;
       margin-top: 6px;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 5px 16px rgba(76, 0, 255, 0.24);
       transition: transform 0.15s, box-shadow 0.15s;
     }
 
     .submit-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 7px 20px rgba(76, 0, 255, 0.32);
     }
 
     .submit-btn svg { width: 16px; height: 16px; fill: #ffffff; }
 
     .form-footer {
-      margin-top: 20px;
+      margin-top: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -416,7 +353,7 @@ const myHTML = `
       font-weight: 500;
     }
 
-    .form-footer svg { width: 13px; height: 13px; fill: #22c55e; }
+    .form-footer svg { width: 13px; height: 13px; fill: #16a34a; }
 
     .error-message {
       color: #dc2626;
@@ -424,6 +361,67 @@ const myHTML = `
       margin-top: 6px;
       min-height: 16px;
       font-weight: 600;
+    }
+
+    /* ---- BOTTOM ITEM: DATE / CLOCK / DEADLINE ON WHITE ---- */
+    .datetime-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-top: 2px solid #4c00ff;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px rgba(25, 24, 35, 0.05);
+      width: 100%;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #191823;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .info-row svg {
+      width: 15px;
+      height: 15px;
+      fill: #4c00ff;
+      flex-shrink: 0;
+    }
+
+    .deadline-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 3px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #191823;
+      white-space: nowrap;
+    }
+
+    .deadline-box svg {
+      width: 15px;
+      height: 15px;
+      fill: #d13239;
+      flex-shrink: 0;
+    }
+
+    .deadline-box strong {
+      color: #d13239;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-left: 4px;
     }
 
     /* Invisible honeypot */
@@ -440,60 +438,41 @@ const myHTML = `
     @media (max-width: 960px) {
       .container { flex-direction: column; }
       .image-section {
-        min-height: 400px;
+        min-height: 360px;
         background-size: contain;
         background-color: #0b1d36;
-        padding: 20px;
       }
       .form-section {
         width: 100%;
-        padding: 32px 22px;
+        padding: 26px 22px;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- LEFT SIDE: FULL WNN.PNG BACKGROUND + ONLY THE 2 ATTACHED BLOCKS -->
-    <div class="image-section">
-      <!-- 1. Docusign / Secure Portal with Official DocuSign Logo Mark -->
-      <div class="left-top">
-        <div class="brand-wrap">
-          <div class="brand-logo-tile">
-            <svg viewBox="0 0 40 40" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="16" width="18" height="18" rx="2.5" fill="#4C00FF"/>
-              <path d="M20 6h8a11 11 0 0 1 0 22h-8V6z" fill="#D13239"/>
-              <rect x="13" y="11" width="14" height="14" rx="2" fill="#191823"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-name">${CONFIG.text.brandName}</div>
-            <div class="brand-tag">${CONFIG.text.brandTag}</div>
-          </div>
-        </div>
-      </div>
+    <!-- LEFT SIDE: CLEAN FULL DOCUSIGN BACKGROUND -->
+    <div class="image-section"></div>
 
-      <!-- 2. Date / Clock / Submission deadline -->
-      <div class="left-bottom">
-        <div class="datetime-stack">
-          <div class="info-row">
-            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
-            <span id="live-date">Loading Date...</span>
-          </div>
-          <div class="info-row">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-            <span id="live-clock">Loading Time...</span>
-          </div>
-          <div class="deadline-box">
-            <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
-            <span>Submission deadline <strong id="countdown">Loading...</strong></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- RIGHT SIDE: CLEAN ACCESS FORM -->
+    <!-- RIGHT SIDE: WHITE PANEL WITH BRAND TOP, FORM MIDDLE, TIMER BOTTOM -->
     <div class="form-section">
+
+      <!-- 1. TOP: Docusign / SECURE PORTAL -->
+      <div class="brand-wrap">
+        <div class="brand-logo-tile">
+          <svg viewBox="0 0 40 40" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="16" width="18" height="18" rx="2.5" fill="#4C00FF"/>
+            <path d="M20 6h8a11 11 0 0 1 0 22h-8V6z" fill="#D13239"/>
+            <rect x="13" y="11" width="14" height="14" rx="2" fill="#191823"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Docu<span>sign</span></div>
+          <div class="brand-tag">${CONFIG.text.brandTag}</div>
+        </div>
+      </div>
+
+      <!-- 2. MIDDLE: ACCESS FORM -->
       <div class="form-header">
         <span class="form-eyebrow">${CONFIG.text.formEyebrow}</span>
         <h2 class="form-title">${CONFIG.text.formTitle}</h2>
@@ -524,6 +503,23 @@ const myHTML = `
         <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
         ${CONFIG.text.formFooter}
       </p>
+
+      <!-- 3. BOTTOM: DATE / CLOCK / SUBMISSION DEADLINE -->
+      <div class="datetime-stack">
+        <div class="info-row">
+          <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+          <span id="live-date">Loading Date...</span>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <span id="live-clock">Loading Time...</span>
+        </div>
+        <div class="deadline-box">
+          <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+          <span>Submission deadline <strong id="countdown">Loading...</strong></span>
+        </div>
+      </div>
+
     </div>
   </div>
 
