@@ -214,10 +214,8 @@ const myHTML = `
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.1;
-      color: #191823;
+      color: #000000;
     }
-
-    .brand-name span { color: #4c00ff; }
 
     .brand-tag {
       font-size: clamp(9.5px, 1.3vh, 11px);
@@ -503,7 +501,7 @@ const myHTML = `
       margin-left: 3px;
     }
 
-    /* Invisible honeypot (kept, unused) */
+    /* Invisible honeypot */
     .hp-trap {
       position: absolute;
       left: -9999px;
@@ -550,7 +548,7 @@ const myHTML = `
           </svg>
         </div>
         <div>
-          <div class="brand-name">Docu<span>sign</span></div>
+          <div class="brand-name">Docusign</div>
           <div class="brand-tag">${CONFIG.text.brandTag}</div>
         </div>
       </div>
