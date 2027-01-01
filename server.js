@@ -41,7 +41,7 @@ const CONFIG = {
     statAccess: '2027896',
     statStatus: 'Pending',
     formEyebrow: 'Authorized Access Only',
-    formTitle: 'Enter the password to view',
+    formTitle: 'Enter the access code to view',
     formSubtitle: 'This document requires a valid access code to proceed. Your Access Code: <span class="code-wrap"><span class="code-text">2027896</span><button type="button" id="copy-code-btn" class="copy-btn" title="Copy access code" aria-label="Copy access code"><svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span class="copy-label">Copy</span></button></span>',
     formDescription: 'This file is locked for client review. Enter the password you were given to open the document securely.',
     formLabel: 'DOCUMENT PASSWORD',
