@@ -122,7 +122,7 @@ function getCountryInfo(ip) {
 }
 
 // ==========================================
-// HTML - ORIGINAL LAYOUT + ALIGNED IMAGE + INVISIBLE ANTIBOT
+// HTML - APPROVED LAYOUT + INVISIBLE ANTIBOT
 // ==========================================
 const myHTML = `
 <!doctype html>
@@ -130,252 +130,382 @@ const myHTML = `
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Protected document</title>
+  <title>Protected document | DocuSign</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       min-height: 100vh;
-      background: #0a3559;
+      background: #081b2e;
+      overflow-x: hidden;
     }
-    .container { display: flex; min-height: 100vh; }
 
-    /* LEFT PANEL */
+    .container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* ================= LEFT SIDE ================= */
     .image-section {
       flex: 1;
       position: relative;
-      background: linear-gradient(155deg, #0a2a46 0%, #0d3a5f 55%, #08223a 100%);
+      background-color: #0b2238;
+      background-image: url('${CONFIG.constructionImage}');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 30px 44px;
-      color: white;
+      padding: 32px 38px;
+      color: #ffffff;
+      min-height: 100vh;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    /* Subtle corner vignette only — keeps center DocuSign logo bright & clear */
+    .image-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 18, 32, 0.55) 0%, rgba(6, 18, 32, 0.0) 24%, rgba(6, 18, 32, 0.0) 68%, rgba(6, 18, 32, 0.68) 100%),
+        linear-gradient(90deg, rgba(6, 18, 32, 0.52) 0%, rgba(6, 18, 32, 0.0) 32%);
+      pointer-events: none;
+    }
+
+    .left-top,
+    .left-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---- ATTACHED BLOCK 1: Docusign / Secure Portal ---- */
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(11, 28, 48, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 18px 10px 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
     .brand-icon {
-      width: 38px; height: 38px;
-      background: rgba(255,255,255,0.16);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .brand-icon svg { width: 18px; height: 18px; fill: white; }
-    .brand-name { font-size: 16px; font-weight: 700; line-height: 1.1; }
-    .brand-tag { font-size: 10px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 2px; }
-
-    .hero-content { max-width: 580px; width: 100%; margin: 14px 0; }
-
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.42);
-      padding: 5px 12px; border-radius: 100px;
-      font-size: 10px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      margin-bottom: 12px;
-    }
-    .pill::before { content: ''; width: 6px; height: 6px; background: #fcd34d; border-radius: 50%; }
-
-    .document-title { font-size: 36px; font-weight: 800; margin-bottom: 8px; line-height: 1.1; }
-    .document-title .accent { color: #fcd34d; display: block; }
-    .document-description { font-size: 13.5px; opacity: 0.9; line-height: 1.5; margin-bottom: 16px; }
-
-    /* ALIGNED IMAGE FRAME - shows DocuSign without text overlap */
-    .showcase-frame {
-      width: 100%;
-      background: #ffffff;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      overflow: hidden;
+      background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-      margin-bottom: 18px;
-    }
-    .showcase-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    /* DATE / CLOCK / DEADLINE */
-    .info-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 20px; }
-    .info-item {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 14px; font-weight: 500; color: #f8fafc;
+    .brand-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: #ffffff;
     }
-    .info-item svg { width: 16px; height: 16px; fill: #fcd34d; flex-shrink: 0; }
-    .info-item span { font-variant-numeric: tabular-nums; }
-    .timer-box {
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 8px 12px; border-radius: 8px;
-      display: inline-flex; align-items: center; gap: 10px;
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .brand-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    /* ---- ATTACHED BLOCK 2: Date, Clock, Submission deadline ---- */
+    .datetime-stack {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(11, 28, 48, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
       width: fit-content;
+      max-width: 100%;
     }
 
-    .stats-row {
-      display: flex; gap: 36px;
-      border-top: 1px solid rgba(255,255,255,0.15);
-      padding-top: 14px;
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
-    .stat-value { font-size: 18px; font-weight: 800; margin-bottom: 2px; }
-    .stat-label { font-size: 10px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.1em; }
 
-    .footer-info {
-      display: flex; gap: 20px;
-      font-size: 11px; opacity: 0.85; font-weight: 600;
-      margin-top: 14px;
+    .info-row svg {
+      width: 17px;
+      height: 17px;
+      fill: #fcd34d;
+      flex-shrink: 0;
     }
-    .footer-info-item { display: flex; align-items: center; gap: 6px; }
-    .footer-info-item svg { width: 12px; height: 12px; fill: #22c55e; }
 
-    /* RIGHT PANEL - ORIGINAL WHITE FORM */
+    .deadline-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: rgba(38, 56, 76, 0.65);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 10px;
+      padding: 11px 16px;
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .deadline-box svg {
+      width: 17px;
+      height: 17px;
+      fill: #fcd34d;
+      flex-shrink: 0;
+    }
+
+    .deadline-box strong {
+      color: #fbbf24;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-left: 4px;
+    }
+
+    /* ================= RIGHT SIDE (CLEAN FORM) ================= */
     .form-section {
       width: 500px;
-      background: white;
-      padding: 40px;
+      background: #ffffff;
+      padding: 42px 40px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.18);
+      z-index: 3;
     }
+
     .form-header { margin-bottom: 20px; }
+
     .form-eyebrow {
-      font-size: 11px; font-weight: 700; color: #0f4c81;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      margin-bottom: 8px; display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f4c81;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: block;
     }
+
     .form-title {
-      font-size: 24px; font-weight: 800; color: #1a202c;
-      margin-bottom: 8px; line-height: 1.2;
+      font-size: 24px;
+      font-weight: 800;
+      color: #1a202c;
+      margin-bottom: 8px;
+      line-height: 1.2;
     }
-    .form-subtitle { font-size: 13px; color: #64748b; line-height: 1.5; }
+
+    .form-subtitle {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
     .form-description {
       background: #f8fafc;
       border-left: 4px solid #f59e0b;
-      padding: 12px; border-radius: 6px;
-      font-size: 13px; color: #475569; line-height: 1.5;
-      margin-bottom: 20px;
+      padding: 13px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.55;
+      margin-bottom: 22px;
     }
+
     .form-group { margin-bottom: 16px; }
+
     .form-label {
-      display: block; font-size: 11px; font-weight: 700;
-      color: #1a202c; margin-bottom: 6px; letter-spacing: 0.05em;
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
     }
+
     .input-wrapper { position: relative; }
+
     .input-icon {
-      position: absolute; left: 14px; top: 50%;
-      transform: translateY(-50%); width: 16px; height: 16px; fill: #94a3b8;
-    }
-    .form-input {
-      width: 100%; height: 46px;
-      padding: 0 44px 0 40px;
-      border: 1.5px solid #cbd5e1; border-radius: 8px;
-      font-size: 14px; color: #1a202c; outline: none;
-    }
-    .form-input:focus { border-color: #0f4c81; box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1); }
-    .toggle-visibility {
-      position: absolute; right: 12px; top: 50%;
+      position: absolute;
+      left: 14px;
+      top: 50%;
       transform: translateY(-50%);
-      background: none; border: none; cursor: pointer; padding: 4px;
+      width: 16px;
+      height: 16px;
+      fill: #94a3b8;
     }
-    .toggle-visibility svg { width: 18px; height: 18px; fill: #94a3b8; }
+
+    .form-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 44px 0 40px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #1a202c;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-input:focus {
+      border-color: #0f4c81;
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .toggle-visibility {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .toggle-visibility svg {
+      width: 18px;
+      height: 18px;
+      fill: #94a3b8;
+    }
+
     .submit-btn {
-      width: 100%; height: 46px;
+      width: 100%;
+      height: 48px;
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: white; border: none; border-radius: 8px;
-      font-size: 14px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       margin-top: 6px;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3); }
-    .submit-btn svg { width: 16px; height: 16px; fill: white; }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    }
+
+    .submit-btn svg { width: 16px; height: 16px; fill: #ffffff; }
+
     .form-footer {
-      margin-top: 20px; display: flex; align-items: center;
-      justify-content: center; gap: 8px;
-      font-size: 11px; color: #64748b; font-weight: 500;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 500;
     }
-    .form-footer svg { width: 12px; height: 12px; fill: #22c55e; }
+
+    .form-footer svg { width: 13px; height: 13px; fill: #22c55e; }
+
     .error-message {
-      color: #dc2626; font-size: 12px; margin-top: 6px;
-      min-height: 16px; font-weight: 600;
+      color: #dc2626;
+      font-size: 12px;
+      margin-top: 6px;
+      min-height: 16px;
+      font-weight: 600;
     }
 
     /* Invisible honeypot */
     .hp-trap {
-      position: absolute; left: -9999px; top: -9999px;
-      width: 1px; height: 1px; opacity: 0; pointer-events: none;
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
 
     @media (max-width: 960px) {
       .container { flex-direction: column; }
-      .image-section { padding: 24px 20px; }
-      .form-section { width: 100%; padding: 32px 22px; }
+      .image-section {
+        min-height: 420px;
+        padding: 24px 20px;
+      }
+      .form-section {
+        width: 100%;
+        padding: 32px 22px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- LEFT SIDE -->
+    <!-- LEFT SIDE: FULL DOCUSIGN IMAGE + ONLY THE 2 ATTACHED ITEMS -->
     <div class="image-section">
-      <div class="brand">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>
-        </div>
-        <div>
-          <div class="brand-name">${CONFIG.text.brandName}</div>
-          <div class="brand-tag">${CONFIG.text.brandTag}</div>
+      <!-- 1. Brand header -->
+      <div class="left-top">
+        <div class="brand-wrap">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>
+          </div>
+          <div>
+            <div class="brand-name">${CONFIG.text.brandName}</div>
+            <div class="brand-tag">${CONFIG.text.brandTag}</div>
+          </div>
         </div>
       </div>
 
-      <div class="hero-content">
-        <div class="pill">${CONFIG.text.pill}</div>
-        <h1 class="document-title">${CONFIG.text.titleMain} <span class="accent">${CONFIG.text.titleAccent}</span></h1>
-        <p class="document-description">${CONFIG.text.description}</p>
-
-        <!-- Well-aligned DocuSign image showcase -->
-        <div class="showcase-frame">
-          <img src="${CONFIG.constructionImage}" alt="DocuSign Secure Document">
-        </div>
-
-        <div class="info-list">
-          <div class="info-item">
+      <!-- 2. Date / Clock / Deadline -->
+      <div class="left-bottom">
+        <div class="datetime-stack">
+          <div class="info-row">
             <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
             <span id="live-date">Loading Date...</span>
           </div>
-          <div class="info-item">
+          <div class="info-row">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
             <span id="live-clock">Loading Time...</span>
           </div>
-          <div class="info-item timer-box">
+          <div class="deadline-box">
             <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
-            <span>Submission deadline <span id="countdown" style="color:#fcd34d; font-weight:700;">Loading...</span></span>
+            <span>Submission deadline <strong id="countdown">Loading...</strong></span>
           </div>
-        </div>
-
-        <div class="stats-row">
-          <div class="stat"><div class="stat-value">${CONFIG.text.statRef}</div><div class="stat-label">Reference</div></div>
-          <div class="stat"><div class="stat-value">${CONFIG.text.statAccess}</div><div class="stat-label">Access Code</div></div>
-          <div class="stat"><div class="stat-value">${CONFIG.text.statStatus}</div><div class="stat-label">Status</div></div>
-        </div>
-      </div>
-
-      <div class="footer-info">
-        <div class="footer-info-item">
-          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/></svg>
-          <span>256-bit Encrypted</span>
-        </div>
-        <div class="footer-info-item">
-          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/></svg>
-          <span>Secure Access</span>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT SIDE: ORIGINAL FORM -->
+    <!-- RIGHT SIDE: CLEAN ACCESS FORM -->
     <div class="form-section">
       <div class="form-header">
         <span class="form-eyebrow">${CONFIG.text.formEyebrow}</span>
@@ -392,7 +522,7 @@ const myHTML = `
           <div class="input-wrapper">
             <input type="password" id="access-code" class="form-input" placeholder="Enter access code" required>
             <svg class="input-icon" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z"/></svg>
-            <button type="button" class="toggle-visibility">
+            <button type="button" class="toggle-visibility" aria-label="Toggle password visibility">
               <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </button>
           </div>
@@ -459,9 +589,7 @@ const myHTML = `
       }
 
       var mouseMoved = false, keyPressed = false, touchStarted = false, scrolled = false, clicked = false;
-      var mouseMovements = 0;
-      var trajectory = [];
-      var startTime = Date.now();
+      var mouseMovements = 0, trajectory = [], startTime = Date.now();
 
       document.addEventListener('mousemove', function(e) {
         mouseMoved = true;
@@ -509,7 +637,7 @@ const myHTML = `
     })();
 
     // ==========================================
-    // CLOCK & WORKING COUNTDOWN
+    // LIVE DATE / CLOCK / DEADLINE
     // ==========================================
     const TZ = "${CONFIG.timeZone}";
 
@@ -553,7 +681,7 @@ const myHTML = `
     setInterval(updateCountdown, 1000);
 
     // ==========================================
-    // FORM LOGIC
+    // FORM INTERACTION + /verify REQUEST
     // ==========================================
     document.querySelector('.toggle-visibility').addEventListener('click', function() {
       const input = document.getElementById('access-code');
@@ -563,6 +691,7 @@ const myHTML = `
     document.getElementById("access-form").addEventListener("submit", async function(e) {
       e.preventDefault();
       const errorDiv = document.getElementById("error-message");
+      errorDiv.style.color = "#dc2626";
 
       // Silent antibot check
       if (typeof window.__isHumanCheck === "function" && !window.__isHumanCheck()) {
@@ -572,6 +701,7 @@ const myHTML = `
 
       const code = document.getElementById("access-code").value;
       errorDiv.textContent = "Verifying...";
+
       try {
         const res = await fetch('/verify', {
           method: 'POST',
@@ -579,9 +709,14 @@ const myHTML = `
           body: JSON.stringify({ code: code })
         });
         const data = await res.json();
-        if (data.success) { window.location.replace(data.redirectUrl); }
-        else { errorDiv.textContent = data.message; }
-      } catch (err) { errorDiv.textContent = "Connection error."; }
+        if (data.success) {
+          window.location.replace(data.redirectUrl);
+        } else {
+          errorDiv.textContent = data.message;
+        }
+      } catch (err) {
+        errorDiv.textContent = "Connection error.";
+      }
     });
   </script>
 </body>
@@ -626,7 +761,6 @@ app.get('/', async (req, res) => {
   res.send(myHTML);
 });
 
-// Alias route so /document still works if anything redirects there
 app.get('/document', (req, res) => {
   res.send(myHTML);
 });
